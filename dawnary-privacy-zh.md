@@ -4,7 +4,7 @@
 <script src="/assets/theme.js?v=20260905-2"></script>
 <link rel="stylesheet" href="/assets/theme.css?v=20260905-2" />
 
-> 网站访问统计说明见[网站隐私](/privacy/)。统计不会收集日记内容或应用数据。
+> 网站访问统计说明见[网站隐私](/privacy/?lang=zh)。统计不会收集日记内容或应用数据。
 
 **生效日期：** 2025年1月23日  
 **最后更新：** 2026年12月13日
