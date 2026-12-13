@@ -3,7 +3,8 @@
   const page = script?.dataset.page;
   const currentLanguage = script?.dataset.currentLanguage;
 
-  if (!page || !currentLanguage) return;
+  // data-page="" marks the home page; a missing attribute means "do nothing".
+  if (page === undefined || !currentLanguage) return;
 
   const params = new URLSearchParams(window.location.search);
   const explicitLanguage = params.get("lang");
@@ -22,25 +23,21 @@
     try {
       preferredLanguage = window.localStorage.getItem("site-language") || undefined;
     } catch {
-      // Fall back to browser language when storage is unavailable.
+      // Fall back to the default language when storage is unavailable.
     }
   }
 
+  // English is the site's default. Chinese is shown only after the visitor
+  // picks it with the language switch, which saves the choice above.
   if (preferredLanguage !== "zh" && preferredLanguage !== "en") {
-    const browserLanguages = navigator.languages?.length
-      ? navigator.languages
-      : [navigator.language];
-    preferredLanguage = browserLanguages.some(language =>
-      language?.toLowerCase().startsWith("zh"),
-    )
-      ? "zh"
-      : "en";
+    preferredLanguage = "en";
   }
 
   document.documentElement.lang = currentLanguage === "zh" ? "zh-CN" : "en";
 
   if (preferredLanguage !== currentLanguage) {
-    const destination = preferredLanguage === "en" ? `/${page}/en/` : `/${page}/`;
+    const base = page ? `/${page}/` : "/";
+    const destination = preferredLanguage === "en" ? `${base}en/` : base;
     window.location.replace(`${destination}${window.location.hash}`);
   }
 })();
