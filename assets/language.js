@@ -57,16 +57,21 @@
     }
   }
 
+  // A /zh/ address asks for Chinese, so a Chinese page stays put unless the
+  // link itself carries ?lang=en. The plain (English) address is the default
+  // and only moves to Chinese for a visitor who saved Chinese earlier.
   if (!preferredLanguage) {
-    try {
-      preferredLanguage = window.localStorage.getItem("site-language") || undefined;
-    } catch {
-      // Fall back to the default language when storage is unavailable.
+    if (currentLanguage === "zh") {
+      preferredLanguage = "zh";
+    } else {
+      try {
+        preferredLanguage = window.localStorage.getItem("site-language") || undefined;
+      } catch {
+        // Fall back to the default language when storage is unavailable.
+      }
     }
   }
 
-  // English is the site's default. Chinese is shown only after the visitor
-  // picks it with the language switch, which saves the choice above.
   if (preferredLanguage !== "zh" && preferredLanguage !== "en") {
     preferredLanguage = "en";
   }
@@ -74,8 +79,9 @@
   document.documentElement.lang = currentLanguage === "zh" ? "zh-CN" : "en";
 
   if (preferredLanguage !== currentLanguage) {
+    // English lives at the plain path (/, /dawnary/), Chinese under /zh/.
     const base = page ? `/${page}/` : "/";
-    const destination = preferredLanguage === "en" ? `${base}en/` : base;
+    const destination = preferredLanguage === "zh" ? `/zh${base}` : base;
     window.location.replace(`${destination}${window.location.hash}`);
   }
 })();

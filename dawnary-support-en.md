@@ -4,7 +4,7 @@
 <script src="/assets/theme.js?v=20260905-2"></script>
 <link rel="stylesheet" href="/assets/theme.css?v=20260905-2" />
 
-> Website visit analytics are described in the [Website Privacy Notice](/privacy/en/). No diary content or app data is collected.
+> Website visit analytics are described in the [Website Privacy Notice](/privacy/). No diary content or app data is collected.
 
 ## App Overview
 
