@@ -650,7 +650,6 @@ p {
 }
 
 .compare-table tbody th {
-  width: 20%;
   white-space: normal;
 }
 
@@ -703,4 +702,49 @@ p {
 
 .compare-cta .product-actions {
   margin: 22px 0 0;
+}
+
+/* Comparison table layout: equal product columns, everything but the row labels centered. */
+.compare-table {
+  table-layout: fixed;
+}
+
+.compare-table th,
+.compare-table td {
+  vertical-align: middle;
+}
+
+.compare-table thead th,
+.compare-table tbody td {
+  text-align: center;
+}
+
+.compare-table thead th {
+  vertical-align: bottom;
+  padding-bottom: 14px;
+}
+
+.compare-table thead td,
+.compare-table tbody th {
+  width: 19%;
+}
+
+.compare-table tbody th,
+.compare-table tbody td {
+  height: 56px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.compare-table thead .compare-table__ours img {
+  margin: 0 auto 6px;
+}
+
+.compare-table .mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  vertical-align: middle;
 }
