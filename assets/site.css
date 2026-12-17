@@ -362,8 +362,49 @@ p {
 
 .product-shot img {
   width: 100%;
+  height: auto;
   border-radius: 18px;
   box-shadow: 0 20px 50px rgba(28, 28, 24, 0.11);
+}
+
+.product-shot video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  box-shadow: 0 20px 50px rgba(28, 28, 24, 0.11);
+}
+
+.product-shot figcaption {
+  margin-top: 14px;
+  color: var(--muted, #72726d);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.product-quote {
+  margin-inline: 0;
+}
+
+.product-quote blockquote {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.product-quote blockquote p {
+  margin: 0;
+}
+
+.product-quote figcaption {
+  margin-top: 10px;
+  color: var(--muted, #72726d);
+  font-size: 0.9rem;
+}
+
+.product-gallery {
+  display: grid;
+  gap: 44px;
 }
 
 .phone-pair {
