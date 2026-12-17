@@ -382,14 +382,76 @@ p {
   text-align: center;
 }
 
-.product-quote {
+.product-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.product-steps li {
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.product-steps__number {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.product-steps strong {
+  display: block;
+  font-weight: 650;
+}
+
+.product-steps p {
+  margin: 6px 0 0;
+  color: var(--secondary, #4f4f49);
+  font-size: 0.95rem;
+}
+
+.product-note {
+  margin-top: 28px;
+  color: var(--muted, #72726d);
+  font-size: 0.9rem;
+}
+
+.section.product-quote {
   margin-inline: 0;
+  padding: 40px 48px 40px;
+  border-radius: 24px;
+  background: var(--accent-soft);
+  overflow: hidden;
+}
+
+.product-quote::before {
+  content: "\201C";
+  display: block;
+  height: 44px;
+  color: var(--accent);
+  font-family: ui-serif, Georgia, serif;
+  font-size: 5rem;
+  line-height: 1;
+  opacity: 0.35;
 }
 
 .product-quote blockquote {
   margin: 0;
-  font-size: 1.25rem;
-  line-height: 1.5;
+  font-family: ui-serif, Georgia, "Songti SC", "STSong", serif;
+  font-size: clamp(1.3rem, 3vw, 1.7rem);
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
 }
 
 .product-quote blockquote p {
@@ -397,9 +459,50 @@ p {
 }
 
 .product-quote figcaption {
-  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 26px;
   color: var(--muted, #72726d);
   font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.product-quote figcaption strong {
+  display: block;
+  color: var(--text, #1b1b18);
+  font-weight: 650;
+}
+
+.product-quote__avatar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 650;
+}
+
+@media (max-width: 640px) {
+  .product-steps {
+    grid-template-columns: none;
+  }
+
+  .section.product-quote {
+    padding: 28px 24px 28px;
+  }
+}
+
+:root[data-theme="dark"] body[data-accent="tagivy"] {
+  --accent-soft: #1d2a38;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body[data-accent="tagivy"] {
+    --accent-soft: #1d2a38;
+  }
 }
 
 .product-gallery {
