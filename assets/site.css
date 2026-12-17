@@ -374,6 +374,26 @@ p {
   text-align: center;
 }
 
+.product-quote {
+  margin-inline: 0;
+}
+
+.product-quote blockquote {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.product-quote blockquote p {
+  margin: 0;
+}
+
+.product-quote figcaption {
+  margin-top: 10px;
+  color: var(--muted, #72726d);
+  font-size: 0.9rem;
+}
+
 .product-gallery {
   display: grid;
   gap: 44px;
