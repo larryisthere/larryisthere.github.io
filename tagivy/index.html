@@ -12,7 +12,7 @@
     <link rel="icon" type="image/png" href="/assets/tagivy-favicon.png" />
     <script src="/assets/language.js?v=20261213-3" data-page="tagivy" data-current-language="en"></script>
     <script defer src="https://stats.zhoubian.com/script.js" data-website-id="7db62e00-6ce8-458f-ba50-d8bc3babf824" data-domains="zhxl.me,dawnary.zhoubian.com"></script>
-    <link rel="stylesheet" href="/assets/site.css?v=20261217-4" />
+    <link rel="stylesheet" href="/assets/site.css?v=20261217-6" />
     <title>Tagivy · Video tag manager for macOS</title>
     <link rel="stylesheet" href="/assets/theme.css?v=20261126-1" />
   </head>
@@ -41,8 +41,10 @@
       </div>
       <p class="product-meta">macOS 14+ · Apple silicon and Intel · Free and open source</p>
 
-      <figure class="product-shot">
-        <img src="/assets/tagivy-main.jpg" alt="Tagivy library with a tag tree, a video grid, and the tag editor" width="1600" height="920" decoding="async" />
+      <figure class="product-shot section--wide">
+        <video controls autoplay muted loop playsinline preload="metadata" poster="/assets/tagivy-main.jpg" width="1920" height="1200" aria-label="Tagivy demo: importing folders, tagging, search, smart collections, collections, duplicates, an offline drive, and export">
+          <source src="/assets/tagivy-demo.mp4" type="video/mp4" />
+        </video>
       </figure>
 
       <section class="section" aria-labelledby="tagivy-story">
@@ -60,55 +62,46 @@
         <figcaption><span class="product-quote__avatar" aria-hidden="true">T</span><span><strong>Tristan</strong>Video editor, Tagivy beta tester</span></figcaption>
       </figure>
 
-      <section class="section" aria-labelledby="tagivy-features">
+      <section class="section section--wide" aria-labelledby="tagivy-features">
         <h2 id="tagivy-features">Features</h2>
-        <ul class="feature-list">
-          <li><strong>Hierarchical tags</strong><span>Build multi-level tag trees around people, places, projects, or status. Importing a folder can turn its structure into tags.</span></li>
-          <li><strong>Search and filters</strong><span>Press Command-K to find filenames and tags in one field. Combine tags, dates, duration, resolution, codec, and more, then save the view as a smart collection.</span></li>
-          <li><strong>Collections</strong><span>Gather hand-picked videos into a collection that keeps the order you added them in. Command-N makes one from the selection.</span></li>
-          <li><strong>Duplicate videos</strong><span>Find files with exactly the same content, whatever their names, and merge each group into one video with all its tags. The files themselves aren't changed.</span></li>
-          <li><strong>External drives</strong><span>Keep browsing, searching, and tagging while a drive is disconnected. Relink moved videos a folder at a time, and keep copies on a backup drive.</span></li>
-          <li><strong>Editing apps</strong><span>Export a tag, collection, or selection to Final Cut Pro as keywords, or to Premiere Pro and DaVinci Resolve as bins, with tags in each clip's notes. Or just drag clips out.</span></li>
-          <li><strong>Your shortcuts</strong><span>Give almost any command its own shortcut, and give tags shortcuts to tag the selected videos.</span></li>
-          <li><strong>Pro formats</strong><span>MXF, MKV, and WebM work through media extensions on your Mac, and Settings shows which ones are installed.</span></li>
-          <li><strong>Private by design</strong><span>The index, tags, and thumbnails stay on your Mac. Optionally lock the library with macOS authentication.</span></li>
+        <ul class="feature-grid">
+          <li><span class="feature-grid__icon feature-grid__icon--price-tag-3-line" aria-hidden="true"></span><strong>Hierarchical tags</strong><p>Build tag trees around people, places, projects, or status. Imported folders can become tags.</p></li>
+          <li><span class="feature-grid__icon feature-grid__icon--search-line" aria-hidden="true"></span><strong>Search and filters</strong><p>Find filenames and tags with Command-K. Combine tags, duration, resolution, codec, and more.</p></li>
+          <li><span class="feature-grid__icon feature-grid__icon--stack-line" aria-hidden="true"></span><strong>Collections</strong><p>Gather hand-picked videos in the order you add them. Command-N makes one from the selection.</p></li>
+          <li><span class="feature-grid__icon feature-grid__icon--file-copy-2-line" aria-hidden="true"></span><strong>Duplicate videos</strong><p>Find identical files, whatever their names, and merge each group into one video with all its tags.</p></li>
+          <li><span class="feature-grid__icon feature-grid__icon--hard-drive-2-line" aria-hidden="true"></span><strong>External drives</strong><p>Keep browsing and tagging while a drive is disconnected, and relink moved videos a folder at a time.</p></li>
+          <li><span class="feature-grid__icon feature-grid__icon--movie-2-line" aria-hidden="true"></span><strong>Editing apps</strong><p>Export to Final Cut Pro, Premiere Pro, or DaVinci Resolve with your tags, or just drag clips out.</p></li>
+          <li><span class="feature-grid__icon feature-grid__icon--keyboard-box-line" aria-hidden="true"></span><strong>Your shortcuts</strong><p>Give almost any command its own shortcut, and tag the selected videos with a keystroke.</p></li>
+          <li><span class="feature-grid__icon feature-grid__icon--file-video-line" aria-hidden="true"></span><strong>Pro formats</strong><p>MXF, MKV, and WebM work through media extensions on your Mac.</p></li>
+          <li><span class="feature-grid__icon feature-grid__icon--lock-line" aria-hidden="true"></span><strong>Private by design</strong><p>The index, tags, and thumbnails stay on your Mac. Lock the library with macOS authentication if you like.</p></li>
         </ul>
       </section>
 
-      <section class="section" aria-labelledby="tagivy-demo">
-        <h2 id="tagivy-demo">See it in action</h2>
-        <figure class="product-shot">
-          <video controls muted playsinline preload="none" poster="/assets/tagivy-main.jpg" width="1920" height="1200" aria-label="Tagivy demo: importing folders, tagging, search, smart collections, collections, duplicates, an offline drive, and export">
-            <source src="/assets/tagivy-demo.mp4" type="video/mp4" />
-          </video>
-        </figure>
-      </section>
-
-      <section class="section" aria-labelledby="tagivy-tour">
+      <section class="section section--wide" aria-labelledby="tagivy-tour">
         <h2 id="tagivy-tour">A closer look</h2>
         <div class="product-gallery">
           <figure class="product-shot">
-            <img src="/assets/tagivy-search.jpg" alt="Command-K search with filename and tag matches for “tokyo”" width="1600" height="920" loading="lazy" decoding="async" />
+            <a href="/assets/tagivy-search.jpg"><img src="/assets/tagivy-search.jpg" alt="Command-K search with filename and tag matches for “tokyo”" width="1600" height="920" loading="lazy" decoding="async" /></a>
             <figcaption>One search field finds filenames and tags.</figcaption>
           </figure>
           <figure class="product-shot">
-            <img src="/assets/tagivy-filters.jpg" alt="Filter bar combining included tags, excluded tags, and duration" width="1600" height="920" loading="lazy" decoding="async" />
+            <a href="/assets/tagivy-filters.jpg"><img src="/assets/tagivy-filters.jpg" alt="Filter bar combining included tags, excluded tags, and duration" width="1600" height="920" loading="lazy" decoding="async" /></a>
             <figcaption>Combine conditions, then save the view as a smart collection.</figcaption>
           </figure>
           <figure class="product-shot">
-            <img src="/assets/tagivy-collections.jpg" alt="Collections in the sidebar, with the Client Picks collection open" width="1600" height="920" loading="lazy" decoding="async" />
+            <a href="/assets/tagivy-collections.jpg"><img src="/assets/tagivy-collections.jpg" alt="Collections in the sidebar, with the Client Picks collection open" width="1600" height="920" loading="lazy" decoding="async" /></a>
             <figcaption>Collections keep videos in the order you added them.</figcaption>
           </figure>
           <figure class="product-shot">
-            <img src="/assets/tagivy-duplicates.jpg" alt="Duplicate Videos view grouping identical files with Merge buttons" width="1600" height="920" loading="lazy" decoding="async" />
+            <a href="/assets/tagivy-duplicates.jpg"><img src="/assets/tagivy-duplicates.jpg" alt="Duplicate Videos view grouping identical files with Merge buttons" width="1600" height="920" loading="lazy" decoding="async" /></a>
             <figcaption>Find identical files under different names and merge them.</figcaption>
           </figure>
           <figure class="product-shot">
-            <img src="/assets/tagivy-offline.jpg" alt="Unavailable Videos view with clips from a disconnected drive and Relink" width="1600" height="920" loading="lazy" decoding="async" />
+            <a href="/assets/tagivy-offline.jpg"><img src="/assets/tagivy-offline.jpg" alt="Unavailable Videos view with clips from a disconnected drive and Relink" width="1600" height="920" loading="lazy" decoding="async" /></a>
             <figcaption>Disconnected drives stay browsable, and moved files can be relinked.</figcaption>
           </figure>
           <figure class="product-shot">
-            <img src="/assets/tagivy-export.jpg" alt="Export to Editing App menu with Premiere Pro, DaVinci Resolve, Final Cut Pro, and JianYing" width="1600" height="920" loading="lazy" decoding="async" />
+            <a href="/assets/tagivy-export.jpg"><img src="/assets/tagivy-export.jpg" alt="Export to Editing App menu with Premiere Pro, DaVinci Resolve, Final Cut Pro, and JianYing" width="1600" height="920" loading="lazy" decoding="async" /></a>
             <figcaption>Send a selection to your editing app with its tags.</figcaption>
           </figure>
         </div>
