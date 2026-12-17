@@ -552,6 +552,22 @@ p {
   background: var(--surface);
 }
 
+/* Buy Me a Coffee's own button look (yellow, black outline, cup), drawn here so the page loads nothing from them. */
+.button--coffee {
+  gap: 8px;
+  border-radius: 12px;
+  background: #ffdd00;
+  color: #000;
+  box-shadow: inset 0 0 0 1px #000;
+  font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.button--coffee:hover {
+  filter: brightness(0.96);
+}
+
 /* Comparison page: a wide table that scrolls sideways inside the reading column on narrow screens. */
 .compare-scroll {
   position: relative;
