@@ -55,3 +55,8 @@ body[data-accent="dawnary"] .product-actions .text-link {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+/* Comparison page: three products need less width than the shared six-column table. */
+.compare-table--three { min-width: 600px; }
+.compare-table--three thead td,
+.compare-table--three tbody th { width: 25%; }
