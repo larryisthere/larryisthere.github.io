@@ -41,7 +41,7 @@ Dawnary ("we," "our," or "this app") is a mobile application focused on personal
 
 ### Anonymous Usage Statistics
 
-To learn whether Dawnary is useful enough for people to keep using it, the app sends a few anonymous counts to Dawnary's own server, located in mainland China and running the open-source Umami. It is on by default. You can turn it off at any time in Me ▸ Data & Backup ▸ Anonymous Usage Stats; nothing is recorded or sent once it is off.
+To learn whether Dawnary is useful enough for people to keep using it, the app sends a few anonymous counts to Dawnary's own server, located in mainland China and running the open-source Umami. It is on by default. You can turn it off at any time in Me ▸ Privacy ▸ Anonymous Usage Stats; nothing is recorded or sent once it is off.
 
 - **When:** at most once a day for each of these: opening the app, opening the membership page, tapping a purchase button, tapping Redeem Code
 - **What each record contains:** platform (iOS or macOS), app version, the day the app was installed (or "existing" for installs from before this feature), and the number of days since then. The daily record also contains how many of the previous 7 days have a diary entry (a number from 0 to 7) and the membership state (trial, earned, paid or ended), plus whether it is the first use on day 1, in days 7–13 or in days 30–43 after installation. A purchase tap also records which product
