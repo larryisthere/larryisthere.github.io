@@ -228,6 +228,11 @@ p {
   border-top: 1px solid var(--line);
 }
 
+/* A work list with no date column, as on /support/. */
+.work-list--no-date .work-item {
+  grid-template-columns: 128px 1fr;
+}
+
 .work-item:last-child {
   border-bottom: 1px solid var(--line);
 }
@@ -624,6 +629,16 @@ p {
   .work-item__body {
     grid-column: 2;
     grid-row: 2;
+  }
+
+  .work-list--no-date .work-item {
+    grid-template-columns: 1fr;
+  }
+
+  .work-list--no-date .work-item__name,
+  .work-list--no-date .work-item__body {
+    grid-column: 1;
+    grid-row: auto;
   }
 
   .feature-list li {
