@@ -6,7 +6,7 @@
 
 **Runs January 1 – March 31, 2027** (China Standard Time)
 
-Round 1 runs until December 31, 2026; notes posted until then count under Round 1.
+Round 1 runs through December 31, 2026. Notes posted by then get Round 1's one-year code and also count toward the 10 for lifetime.
 
 Share how you journal with Dawnary on Xiaohongshu (RED) and get membership:
 
@@ -40,8 +40,8 @@ Codes come from the App Store. Once redeemed, membership belongs to your Apple A
 - The one-year membership doesn't renew, and you're never charged when it ends. Lifetime membership never ends.
 - When membership ends, every diary you've written can still be read, searched, synced and exported.
 - Codes expire; the App Store redeem page shows the date. Please redeem soon after you receive one.
-- The event runs in rounds, and each round's requirements may differ. For the one-year code, only notes posted during this round count. You can still send links for either code up to 7 days after the round ends, until April 7, 2027.
-- Notes posted in Round 1 (November 15 – December 31, 2026) can still get the one-year code if you send the link by January 7, 2027. After that, they still count toward the 10 for lifetime.
+- The event runs in rounds, and each round's requirements may differ. For the one-year code, only notes posted during this round count. You can still send links for either code up to 7 days after the round ends, through April 7, 2027.
+- Notes posted in Round 1 (November 15 – December 31, 2026) can still get Round 1's one-year code if you send the link by January 7, 2027. After that, they still count toward the 10 for lifetime.
 - Membership you've already received keeps its terms; later rounds don't change it.
 - The next round will be announced on this page.
 
