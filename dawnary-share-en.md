@@ -34,7 +34,7 @@ Codes come from the App Store. Once redeemed, membership belongs to your Apple A
 
 ## Notes
 
-- Each Apple Account can get the one-year code once and the lifetime code once.
+- Each Apple Account can get the one-year code once every 12 months, and the lifetime code only once.
 - Likes, saves and views don't matter. Just share honestly.
 - Notes need to stay public; deleted notes don't count.
 - The one-year membership doesn't renew, and you're never charged when it ends. Lifetime membership never ends.
