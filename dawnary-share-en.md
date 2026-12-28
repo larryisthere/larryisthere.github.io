@@ -6,6 +6,8 @@
 
 **Runs January 1 – March 31, 2027** (China Standard Time)
 
+Round 1 runs until December 31, 2026; notes posted until then count under Round 1.
+
 Share how you journal with Dawnary on Xiaohongshu (RED) and get membership:
 
 | Share | Get |
@@ -22,7 +24,7 @@ You can get both: the year first, then lifetime once you reach 10 notes.
 3. After posting, send the note's link to the official account by direct message.
 4. Within 3 business days we'll reply with a membership code.
 
-For lifetime membership, keep sharing and mention the official account each time; at most one note a day counts. Once you have 10, posted any time since November 15, 2026 (Round 1 notes count), send all 10 links to the official account and we'll reply with a lifetime code.
+For lifetime membership, keep sharing and mention the official account each time; at most one note a day counts. Once you have 10, posted between November 15, 2026 and March 31, 2027 (Round 1 included), send all 10 links to the official account and we'll reply with a lifetime code.
 
 ## How to redeem
 
@@ -38,8 +40,8 @@ Codes come from the App Store. Once redeemed, membership belongs to your Apple A
 - The one-year membership doesn't renew, and you're never charged when it ends. Lifetime membership never ends.
 - When membership ends, every diary you've written can still be read, searched, synced and exported.
 - Codes expire; the App Store redeem page shows the date. Please redeem soon after you receive one.
-- The event runs in rounds, and each round's requirements may differ. For the one-year code, only notes posted during this round count; you can still send links up to 7 days after it ends.
-- Notes posted in Round 1 (November 15 – December 31, 2026) can still be claimed under Round 1 if you send the link by January 7, 2027.
+- The event runs in rounds, and each round's requirements may differ. For the one-year code, only notes posted during this round count. You can still send links for either code up to 7 days after the round ends, until April 7, 2027.
+- Notes posted in Round 1 (November 15 – December 31, 2026) can still get the one-year code if you send the link by January 7, 2027. After that, they still count toward the 10 for lifetime.
 - Membership you've already received keeps its terms; later rounds don't change it.
 - The next round will be announced on this page.
 
