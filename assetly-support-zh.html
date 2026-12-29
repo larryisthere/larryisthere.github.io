@@ -20,7 +20,7 @@
             padding: 20px;
         }
         .container {
-            max-width: 800px;
+            max-width: 900px;
             margin: 0 auto;
             background: white;
             padding: 40px;
@@ -40,6 +40,12 @@
             border-bottom: 2px solid #007AFF;
             padding-bottom: 10px;
         }
+        h3 {
+            color: #555;
+            margin-top: 20px;
+            margin-bottom: 12px;
+            font-size: 20px;
+        }
         p {
             margin-bottom: 15px;
             color: #666;
@@ -52,21 +58,12 @@
             margin-bottom: 10px;
             color: #666;
         }
-        .contact-info {
+        .highlight {
             background: #f8f9fa;
             padding: 20px;
             border-radius: 8px;
-            margin-top: 20px;
-        }
-        .contact-info p {
-            margin-bottom: 8px;
-        }
-        .email {
-            color: #007AFF;
-            text-decoration: none;
-        }
-        .email:hover {
-            text-decoration: underline;
+            border-left: 4px solid #007AFF;
+            margin: 20px 0;
         }
         .footer {
             margin-top: 40px;
@@ -76,57 +73,47 @@
             color: #999;
             font-size: 14px;
         }
+        .last-updated {
+            color: #999;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+    </style>
+    <style>
+        a { color: #007AFF; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0 20px; font-size: 15px; }
+        th, td { border: 1px solid #e0e0e0; padding: 8px 10px; text-align: left; vertical-align: top; color: #666; }
+        th { background: #f8f9fa; color: #333; }
+        @media (max-width: 600px) { .container { padding: 24px 16px; } table { font-size: 14px; } }
     </style>
     <link rel="stylesheet" href="/assets/theme.css?v=20260905-2" />
 </head>
 <body>
     <div class="container">
         <h1>全景记账 - 支持</h1>
-        <p>感谢您使用全景记账！如果您在使用过程中遇到任何问题，或需要帮助，请通过以下方式联系我们。</p>
+        <p>使用中遇到问题或有建议，欢迎发邮件到 <a href="mailto:support@zhoubian.com">support@zhoubian.com</a>，一般 1–3 个工作日内回复。</p>
 
         <h2>常见问题</h2>
-        <ul>
-            <li><strong>如何添加资产？</strong><br>
-                在主界面点击"+"按钮，选择资产类型，填写相关信息即可添加。</li>
-            <li><strong>如何更新资产价格？</strong><br>
-                在资产详情页面，点击"更新价格"按钮，系统会自动查询最新价格。</li>
-            <li><strong>数据存储在哪里？</strong><br>
-                所有数据完全存储在您的设备本地，不会上传到服务器，确保您的隐私安全。</li>
-            <li><strong>支持哪些资产类型？</strong><br>
-                支持股票、基金、债券、加密货币、不动产、实物资产等多种类型。</li>
-            <li><strong>如何查看资产分析？</strong><br>
-                在主界面点击"分析"按钮，即可查看财富健康度评分和详细分析报告。</li>
-        </ul>
+        <h3>怎么添加资产或负债？</h3>
+        <p>在「资产」页点右上角的 +，选「添加资产」或「添加负债」，再选类型，按步骤填写即可。</p>
+        <h3>怎么更新数值？</h3>
+        <p>打开资产，点金额或「更新资产」，填入新的余额或持仓。在「设置」里做一次「资产核对」，可以把所有资产和负债依次过一遍。</p>
+        <h3>行情会自动更新吗？</h3>
+        <p>开通全景记账 Pro 后，A 股、港股、美股的股票和基金以及加密货币等的最新行情会自动获取。未开通时，可以在「设置 › 手动更新行情」里填写。</p>
+        <h3>数据存在哪里？</h3>
+        <p>默认只存在你的设备上，无需注册账号。在「设置」里打开「iCloud 同步」后，会在你自己的私有 iCloud 里保存一份，换手机时可以恢复。详见<a href="assetly-privacy-zh.html">隐私政策</a>。</p>
+        <h3>换新手机怎么迁移？</h3>
+        <p>在旧手机的「设置」里打开「iCloud 同步」并等它完成。新手机登录同一个 Apple ID，打开全景记账，恢复它找到的 iCloud 备份即可。</p>
+        <h3>怎么切换中文和英文？</h3>
+        <p>全景记账跟随 iPhone 的系统语言。只想改这个 App 的语言，可以在 App 的「设置 › 语言」进入 iOS 里这个 App 的语言设置。</p>
+        <h3>买了 Pro 但没有解锁？</h3>
+        <p>确认登录的是购买时的 Apple ID，然后在「设置 › 会员功能」里点「恢复购买」。</p>
 
-        <h2>功能说明</h2>
-        <ul>
-            <li><strong>资产管理</strong>：支持多种资产类型，统一管理您的所有资产</li>
-            <li><strong>智能分析</strong>：基于 CFA Level I 专业理论，提供财富健康度评分</li>
-            <li><strong>价格查询</strong>：实时查询股票、基金、加密货币等资产价格</li>
-            <li><strong>历史追踪</strong>：自动记录资产变更历史，追踪价值变化趋势</li>
-            <li><strong>隐私保护</strong>：所有数据本地存储，不会上传到服务器</li>
-        </ul>
-
-        <h2>联系我们</h2>
-        <div class="contact-info">
-            <p><strong>邮箱</strong>：<a href="mailto:support@zhoubian.com" class="email">support@zhoubian.com</a></p>
-            <p><strong>反馈</strong>：如果您在使用过程中遇到问题或有改进建议，欢迎通过邮箱联系我们。</p>
-            <p><strong>响应时间</strong>：我们会在 1-3 个工作日内回复您的邮件。</p>
-        </div>
-
-        <h2>技术支持</h2>
-        <p>如果您遇到技术问题，请提供以下信息以便我们更好地帮助您：</p>
-        <ul>
-            <li>iOS 版本</li>
-            <li>应用版本</li>
-            <li>问题描述和复现步骤</li>
-            <li>相关截图（如有）</li>
-        </ul>
+        <h2>反馈问题</h2>
+        <p>请附上 iOS 版本、App 版本（「设置 › 关于」）、操作步骤和看到的结果，有截图更好。</p>
 
         <div class="footer">
-            <p>© 2024 全景记账. 保留所有权利.</p>
-            <p><a href="privacy.html" style="color: #007AFF; text-decoration: none;">隐私政策</a></p>
-            <p><a href="/zh/privacy/" style="color: #007AFF; text-decoration: none;">网站隐私</a></p>
+            <p><a href="assetly-privacy-zh.html" style="text-decoration: none;">隐私政策</a>　<a href="/zh/assetly/" style="text-decoration: none;">全景记账</a>　<a href="assetly-support-en.html" style="text-decoration: none;">English</a></p>
         </div>
     </div>
 </body>
