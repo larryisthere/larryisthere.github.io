@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <script src="/assets/theme.js?v=20260905-2"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="全景记账：在同一个视图里记录资产、负债与现金流。" />
+    <meta name="description" content="全景记账：在 iPhone 上记录资产、负债、收支和订阅，支持 iCloud 备份，也能通过 MCP 接上你自己的 AI 助手。" />
     <link rel="canonical" href="https://zhxl.me/zh/assetly/" />
     <link rel="alternate" hreflang="zh-CN" href="https://zhxl.me/zh/assetly/" />
     <link rel="alternate" hreflang="en" href="https://zhxl.me/assetly/" />
@@ -12,9 +12,9 @@
     <link rel="icon" type="image/png" href="/assets/assetly-favicon.png" />
     <script src="/assets/language.js?v=20261213-3" data-page="assetly" data-current-language="zh"></script>
     <script defer src="https://stats.zhoubian.com/script.js" data-website-id="7db62e00-6ce8-458f-ba50-d8bc3babf824" data-domains="zhxl.me,dawnary.zhoubian.com"></script>
-    <link rel="stylesheet" href="/assets/site.css?v=20260905-1" />
+    <link rel="stylesheet" href="/assets/site.css?v=20261230-1" />
     <title>全景记账 · 个人资产管理</title>
-    <link rel="stylesheet" href="/assets/theme.css?v=20260905-2" />
+    <link rel="stylesheet" href="/assets/theme.css?v=20261126-1" />
   </head>
   <body data-accent="assetly">
     <header class="site-header">
@@ -35,35 +35,54 @@
         <span>全景记账</span>
       </div>
       <h1 class="product-title">把资产、负债与现金流放回同一张全景图。</h1>
-      <p class="lede">全景记账帮助你统一记录股票、基金、现金、不动产、固收类资产及负债，长期观察净资产的变化。</p>
+      <p class="lede">全景记账把股票、基金、现金、房产、固收和负债放在一起，长期观察净资产的变化。</p>
       <div class="product-actions">
         <a class="button" href="https://apps.apple.com/app/id6756062995" data-umami-event="download-open" data-umami-event-product="assetly" data-umami-event-target="app-store">在 App Store 查看</a>
         <a class="text-link" href="/assetly-support-zh.html" data-umami-event="support-open" data-umami-event-product="assetly">支持与帮助</a>
       </div>
+      <p class="product-meta">iPhone，iOS 16 及以上 · 免费，可选 Pro · 无需注册</p>
 
       <figure class="product-shot phone-pair" aria-label="全景记账应用截图">
         <img src="/assets/assetly-zh-home.jpg" alt="全景记账首页" />
         <img src="/assets/assetly-zh-cashflow.jpg" alt="全景记账收支" />
       </figure>
 
-      <section class="section product-copy" aria-labelledby="assetly-story">
-        <h2 id="assetly-story">看清现在，也看见变化从哪里发生。</h2>
-        <p>资产、负债、周期性现金流与历史快照共享同一个记录体系。你可以查看总额，也可以继续追踪结构、变化与长期趋势。</p>
-        <p>核心数据默认保存在本地设备中，无需注册账号即可开始。网络连接主要用于获取价格、汇率等公开市场信息。</p>
+      <section class="section" aria-labelledby="assetly-ai">
+        <h2 id="assetly-ai">接上你自己的 AI 助手 <span class="product-tag">Pro</span></h2>
+        <p>通过 MCP 把 Claude Code、Codex 或 Cursor 连到全景记账。可以直接问它资产、负债和收支计划，也可以让它提交对资产和计划的修改。每一处修改都要你在 App 里确认后才生效。</p>
+        <figure class="ai-demo">
+          <div class="ai-demo__chat">
+            <p class="ai-demo__ask">按这张截图里的余额，更新我的工资卡。</p>
+            <p class="ai-demo__reply">修改已提交到全景记账，等你确认。</p>
+          </div>
+          <div class="ai-demo__card">
+            <p class="ai-demo__head"><span>待确认修改</span><span>更新资产现状</span></p>
+            <p class="ai-demo__change"><strong>工资卡</strong><span>¥82,300 → <b>¥86,500</b></span></p>
+            <p class="ai-demo__actions" aria-hidden="true"><span>忽略</span><span>确认</span></p>
+          </div>
+          <figcaption>示例，数据为虚构</figcaption>
+        </figure>
+        <p class="product-note">这个连接默认关闭，需要你通过 Apple 登录并开启。开启后，资产、负债和收支计划的副本会加密保存在全景记账位于中国境内的服务器上，供你授权的助手读取；关闭后副本立即删除。<a href="/assetly-ai-connection-agreement-zh.html">查看同步了哪些数据</a></p>
       </section>
 
-      <section class="section" aria-labelledby="assetly-features">
+      <section class="section section--wide" aria-labelledby="assetly-features">
         <h2 id="assetly-features">主要功能</h2>
-        <ul class="feature-list">
-          <li><strong>资产与负债</strong><span>统一记录多种资产、负债与不同币种的金额。</span></li>
-          <li><strong>收支</strong><span>记录周期性收入与支出，提前看到每月的结余。</span></li>
-          <li><strong>报表</strong><span>查看净资产走势、投资盈亏和资产分布的变化。</span></li>
-          <li><strong>本地优先</strong><span>核心财务数据默认保存在设备本地，无需注册，也可以用 iCloud 同步。</span></li>
+        <ul class="feature-grid">
+          <li><span class="feature-grid__icon feature-grid__icon--pie-chart-2-line" aria-hidden="true"></span><strong>资产与负债</strong><p>股票、基金、黄金、现金、房产，和房贷、信用卡记在一处。人民币、港币、美元、欧元、英镑自动换算到主货币。</p></li>
+          <li><span class="feature-grid__icon feature-grid__icon--calendar-check-line" aria-hidden="true"></span><strong>收支计划自动执行</strong><p>工资、房贷、生活开支、定期存入，到期自动记录。提前看到每月结余和未来 12 个月的现金流。</p></li>
+          <li><span class="feature-grid__icon feature-grid__icon--repeat-2-line" aria-hidden="true"></span><strong>订阅管理</strong><p>把 iCloud、1Password 这类订阅记成周期支出，能看到下次扣款和已记录的累计支出。填上首次付费日期，还能看到已订阅天数。</p></li>
+          <li><span class="feature-grid__icon feature-grid__icon--line-chart-line" aria-hidden="true"></span><strong>投资盈亏</strong><p>按日、周、月、季、年查看盈亏和持仓排行，分红和汇率变动都算在内。</p></li>
+          <li><span class="feature-grid__icon feature-grid__icon--heart-pulse-line" aria-hidden="true"></span><strong>资产健康度</strong><p>从安全性、均衡度、波动敏感度和偿债能力打分，同时看清资产分布和流动性。</p></li>
+          <li><span class="feature-grid__icon feature-grid__icon--cloud-line" aria-hidden="true"></span><strong>iCloud 备份</strong><p>开启 iCloud 同步后，每次改动都会存到你自己的 iCloud。换手机或重装后，可以恢复数据。</p></li>
+          <li><span class="feature-grid__icon feature-grid__icon--stock-line" aria-hidden="true"></span><strong>自动更新价格 <span class="product-tag">Pro</span></strong><p>股票、基金、加密资产等自动更新到最新收盘价。</p></li>
+          <li><span class="feature-grid__icon feature-grid__icon--history-line" aria-hidden="true"></span><strong>快照与导出 <span class="product-tag">Pro</span></strong><p>开启自动快照后，会定期保存资产和负债。每份快照里的资产都能导出为 Excel 或 CSV。</p></li>
+          <li><span class="feature-grid__icon feature-grid__icon--lock-line" aria-hidden="true"></span><strong>数据在自己手里</strong><p>财务数据默认保存在 iPhone 上，无需注册。iCloud 和 AI 助手都由你决定开不开。</p></li>
         </ul>
       </section>
 
       <section class="product-end" aria-label="全景记账下载">
         <p><strong>全景记账支持 iPhone。</strong></p>
+        <p>Pro 可以按月、按年订阅，也可以一次买断。</p>
         <p><a class="text-link" href="https://apps.apple.com/app/id6756062995" data-umami-event="download-open" data-umami-event-product="assetly" data-umami-event-target="app-store">免费下载 ↗</a></p>
       </section>
     </main>
