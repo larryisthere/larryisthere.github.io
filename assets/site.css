@@ -909,7 +909,7 @@ p {
   vertical-align: middle;
 }
 
-/* Wide sections (Tagivy features and gallery) break out of the 720px column. */
+/* Wide sections (feature grids and the Tagivy gallery) break out of the 720px column. */
 .section--wide {
   --wide: min(1040px, 100vw - 48px);
   width: var(--wide);
@@ -972,6 +972,14 @@ p {
 .feature-grid__icon--keyboard-box-line { --icon: url('/assets/remixicon/keyboard-box-line.svg'); }
 .feature-grid__icon--file-video-line { --icon: url('/assets/remixicon/file-video-line.svg'); }
 .feature-grid__icon--lock-line { --icon: url('/assets/remixicon/lock-line.svg'); }
+.feature-grid__icon--pie-chart-2-line { --icon: url('/assets/remixicon/pie-chart-2-line.svg'); }
+.feature-grid__icon--calendar-check-line { --icon: url('/assets/remixicon/calendar-check-line.svg'); }
+.feature-grid__icon--repeat-2-line { --icon: url('/assets/remixicon/repeat-2-line.svg'); }
+.feature-grid__icon--line-chart-line { --icon: url('/assets/remixicon/line-chart-line.svg'); }
+.feature-grid__icon--heart-pulse-line { --icon: url('/assets/remixicon/heart-pulse-line.svg'); }
+.feature-grid__icon--cloud-line { --icon: url('/assets/remixicon/cloud-line.svg'); }
+.feature-grid__icon--stock-line { --icon: url('/assets/remixicon/stock-line.svg'); }
+.feature-grid__icon--history-line { --icon: url('/assets/remixicon/history-line.svg'); }
 
 .section--wide .product-gallery {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1046,5 +1054,139 @@ p {
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .feature-grid__icon::before {
     background: #58a6ff;
+  }
+}
+
+/* Assetly: Pro tag, and the AI assistant example. */
+.product-tag {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--link);
+  font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 650;
+  line-height: 1.6;
+  letter-spacing: 0;
+  vertical-align: 0.12em;
+}
+
+.ai-demo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 16px 28px;
+  margin: 28px 0 0;
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+
+.ai-demo p {
+  margin: 0;
+}
+
+.ai-demo__chat {
+  display: grid;
+  gap: 12px;
+}
+
+.ai-demo__ask {
+  justify-self: end;
+  max-width: 92%;
+  padding: 10px 14px;
+  border-radius: 16px 16px 4px;
+  background: #5b58e8;
+  color: #fff;
+}
+
+.ai-demo__reply {
+  max-width: 92%;
+  color: var(--secondary, #4f4f49);
+}
+
+.ai-demo__card {
+  display: grid;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--background);
+}
+
+.ai-demo__head,
+.ai-demo__change {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 12px;
+}
+
+.ai-demo__head {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.ai-demo__change strong,
+.ai-demo__change b {
+  font-weight: 650;
+}
+
+.ai-demo__change span {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ai-demo__change b {
+  color: var(--text);
+}
+
+.ai-demo__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 18px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.ai-demo__actions span:last-child {
+  color: var(--link);
+  font-weight: 650;
+}
+
+.ai-demo figcaption {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .ai-demo {
+    grid-template-columns: none;
+    padding: 18px;
+  }
+}
+
+:root[data-theme="dark"] body[data-accent="assetly"] {
+  --accent-soft: #2b2942;
+}
+
+:root[data-theme="dark"] body[data-accent="assetly"] .feature-grid__icon::before {
+  background: #a9a2ff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body[data-accent="assetly"] {
+    --accent-soft: #2b2942;
+  }
+
+  :root:not([data-theme="light"]) body[data-accent="assetly"] .feature-grid__icon::before {
+    background: #a9a2ff;
   }
 }
