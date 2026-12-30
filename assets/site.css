@@ -1161,7 +1161,7 @@ p {
 
 .ai-demo figcaption {
   grid-column: 1 / -1;
-  color: var(--muted);
+  color: var(--secondary, #4f4f49);
   font-size: 0.82rem;
   text-align: center;
 }
