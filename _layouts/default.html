@@ -3,6 +3,27 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    {%- comment %} App documents are named NAME-LANGUAGE.md; only the versions that exist are listed.
+         Keep the languages in step with script/check_invariants.rb. {% endcomment %}
+    {%- assign languages = "en=en,zh=zh-CN,zh-tw=zh-TW,ja=ja,ko=ko" | split: "," %}
+    {%- for language in languages %}
+      {%- assign ending = language | split: "=" | first | prepend: "-" | append: ".html" %}
+      {%- if page.url contains ending %}{% assign document = page.url | remove: ending %}{% endif %}
+    {%- endfor %}
+    {%- if document %}
+      {%- for language in languages %}
+        {%- assign code = language | split: "=" | last %}
+        {%- assign address = language | split: "=" | first | prepend: "-" | prepend: document | append: ".html" %}
+        {%- assign version = site.pages | where: "url", address | first %}
+        {%- if version %}
+    <link rel="alternate" hreflang="{{ code }}" href="https://zhxl.me{{ address }}">
+          {%- if code == "en" %}{% assign english = address %}{% endif %}
+        {%- endif %}
+      {%- endfor %}
+      {%- if english %}
+    <link rel="alternate" hreflang="x-default" href="https://zhxl.me{{ english }}">
+      {%- endif %}
+    {%- endif %}
     <title>{{ page.title | default: "Dawnary" }}</title>
     <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
   </head>

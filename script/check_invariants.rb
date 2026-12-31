@@ -1,0 +1,268 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Site rules locked as executable checks: language versions and internal links.
+# Run: ruby script/check_invariants.rb [site directory]
+
+require "cgi"
+require "yaml"
+
+Encoding.default_external = Encoding::UTF_8
+Encoding.default_internal = Encoding::UTF_8
+
+ROOT = File.expand_path(ARGV[0] || File.join(__dir__, ".."))
+SITE = "https://zhxl.me"
+
+# File name suffix of an app document => language tag. _layouts/default.html holds the same list.
+LANGUAGES = { "en" => "en", "zh" => "zh-CN", "zh-tw" => "zh-TW", "ja" => "ja", "ko" => "ko" }.freeze
+
+# Pages without a Chinese version. The user decides what goes here.
+ENGLISH_ONLY = ["/support/", "/tagivy/compare/"].freeze
+
+# Files in the repository that must not become pages; _config.yml excludes them.
+NOT_PUBLISHED = ["AGENTS.md", "CLAUDE.md", "CNAME", "script"].freeze
+
+$failures = []
+
+def check(fact)
+  problems = Array(yield).compact
+  if problems.empty?
+    puts "ok   #{fact}"
+  else
+    puts "FAIL #{fact}"
+    problems.each { |problem| puts "       #{problem}" }
+    $failures << fact
+  end
+end
+
+# One HTML or Markdown source file, with the address visitors open.
+class Page
+  Tag = Struct.new(:name, :attributes)
+
+  attr_reader :path, :address, :source
+
+  def initialize(path)
+    @path = path
+    @address = "/#{path.sub(/(\A|\/)index\.html\z/, '\1').sub(/\.md\z/, ".html")}"
+    @source = File.read(File.join(ROOT, path)).gsub(/<!--.*?-->/m, "")
+  end
+
+  def markdown?
+    path.end_with?(".md")
+  end
+
+  def tags
+    @tags ||= source.gsub(%r{(<(script|style)\b[^>]*>).*?</\2>}mi, '\1').scan(/<([a-z][a-z0-9]*)\b((?:"[^"]*"|'[^']*'|[^>"'])*)>/mi).map do |name, rest|
+      attributes = rest.scan(/([^\s=\/"']+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/m)
+      Tag.new(name.downcase, attributes.map { |key, *values| [key.downcase, CGI.unescapeHTML(values.compact.first.to_s)] }.to_h)
+    end
+  end
+
+  def all(name, attribute = nil)
+    tags.select { |tag| tag.name == name && (attribute.nil? || tag.attributes.key?(attribute)) }
+  end
+
+  def canonical
+    tag = all("link").find { |link| link.attributes["rel"] == "canonical" }
+    tag && tag.attributes["href"]
+  end
+
+  # [[language tag, address], ...] as written, so duplicates stay visible.
+  def alternates
+    all("link", "hreflang").map { |link| [link.attributes["hreflang"], link.attributes["href"]] }
+  end
+
+  def refresh_target
+    tag = all("meta").find { |meta| meta.attributes["http-equiv"].to_s.casecmp?("refresh") }
+    tag && tag.attributes["content"].to_s[/url=(.*)\z/i, 1].to_s
+  end
+
+  def redirect?
+    !refresh_target.nil?
+  end
+
+  # App documents carry their language in the file name: assetly-privacy-en.html.
+  def document
+    match = path.match(/\A([^\/]+?)-(#{LANGUAGES.keys.sort_by { |key| -key.length }.join("|")})\.(?:html|md)\z/)
+    match && [match[1], match[2]]
+  end
+
+  def language
+    return LANGUAGES.fetch(document.last) if document
+    address.start_with?("/zh/") ? "zh-CN" : "en"
+  end
+
+  # Address without the language, shared by all versions of a page.
+  def subject
+    document ? document.first : address.sub(%r{\A/zh/}, "/")
+  end
+
+  def ids
+    @ids ||= tags.map { |tag| tag.attributes["id"] }.compact
+  end
+
+  # [tag, target] for everything the page points at.
+  def links
+    found = tags.flat_map do |tag|
+      %w[href src poster].map { |key| [tag, tag.attributes[key]] if tag.attributes.key?(key) }.compact +
+        tag.attributes["srcset"].to_s.split(",").map { |candidate| [tag, candidate.strip.split(/\s+/).first.to_s] }
+    end
+    found << [nil, refresh_target] if redirect?
+    found += source.scan(/\]\(\s*<?([^)\s>]+)/).flatten.map { |target| [nil, target] } if markdown?
+    found
+  end
+end
+
+def published_files
+  Dir.chdir(ROOT) { Dir.glob("**/*").select { |path| File.file?(path) } }
+     .reject { |path| path.start_with?("_") || NOT_PUBLISHED.include?(path.split("/").first) }.sort
+end
+
+FILES = published_files.freeze
+PAGES = FILES.select { |path| path.end_with?(".html") || path.match?(/\A[^\/]+\.md\z/) }.map { |path| Page.new(path) }.freeze
+REDIRECTS, OTHERS = PAGES.partition(&:redirect?)
+CONTENT = OTHERS.reject { |page| page.path == "404.html" }.freeze
+BY_ADDRESS = PAGES.map { |page| [page.address, page] }.to_h.freeze
+VERSIONS = CONTENT.group_by(&:subject).freeze
+PUBLIC_ADDRESSES = (FILES.map { |path| "/#{path}" } + BY_ADDRESS.keys).freeze
+
+# Address on this site that a link opens, without query and fragment. nil for other sites.
+def internal_address(page_address, target)
+  target = target.sub(/\A#{Regexp.escape(SITE)}(?=[\/?#]|\z)/, "")
+  return nil if target.match?(/\A(?:[a-z][a-z0-9+.-]*:|\/\/)/i)
+  path = target.sub(/[?#].*\z/m, "")
+  return target.empty? || target.match?(/\A[?#]/) ? page_address : "/" if path.empty?
+  path = File.join(page_address[/\A.*\//], path) unless path.start_with?("/")
+  clean = File.expand_path(CGI.unescape(path.gsub("+", "%2B")), "/")
+  path.end_with?("/") && clean != "/" ? "#{clean}/" : clean
+end
+
+check("Every page has an English and a Chinese version, except the listed English-only pages") do
+  problems = VERSIONS.flat_map do |subject, versions|
+    missing = %w[en zh-CN] - versions.map(&:language)
+    if ENGLISH_ONLY.include?(subject)
+      missing == ["zh-CN"] ? [] : ["#{subject} is listed as English-only but its versions are #{versions.map(&:path).join(", ")}"]
+    else
+      missing.map { |language| "#{versions.first.path}: no #{language} version" }
+    end
+  end
+  problems + (ENGLISH_ONLY - VERSIONS.keys).map { |address| "#{address} is listed as English-only but does not exist" }
+end
+
+check("Every page names all its language versions with hreflang, and x-default is English") do
+  CONTENT.reject(&:markdown?).flat_map do |page|
+    versions = VERSIONS.fetch(page.subject)
+    expected = versions.size == 1 ? [] : versions.map { |version| [version.language, SITE + version.address] }
+    english = versions.find { |version| version.language == "en" }
+    expected += [["x-default", SITE + english.address]] if english && versions.size > 1
+    (expected - page.alternates).map { |language, address| "#{page.path}: missing hreflang #{language} #{address}" } +
+      (page.alternates - expected).map { |language, address| "#{page.path}: unexpected hreflang #{language} #{address}" } +
+      page.alternates.group_by(&:first).select { |_, list| list.uniq.size < list.size }.keys.map { |language| "#{page.path}: hreflang #{language} appears twice" }
+  end
+end
+
+# Markdown documents get their hreflang from the layout when GitHub builds the site.
+check("The document layout writes hreflang for the same languages this script knows") do
+  layout = File.read(File.join(ROOT, "_layouts/default.html"))
+  listed = layout[/assign languages = "([^"]*)"/, 1].to_s.split(",").map { |entry| entry.split("=") }
+  problems = []
+  problems << "layout lists #{listed.to_h}, script lists #{LANGUAGES}" unless listed.to_h == LANGUAGES && listed.size == LANGUAGES.size
+  problems << "layout writes no hreflang per language" unless layout.include?('hreflang="{{ code }}"')
+  problems << "layout writes no x-default" unless layout.include?('hreflang="x-default"')
+  problems + CONTENT.select { |page| page.markdown? && page.document.nil? }.map do |page|
+    "#{page.path}: published without a language in its name; rename it or exclude it in _config.yml"
+  end
+end
+
+check("The html lang attribute matches the page's address") do
+  (CONTENT + REDIRECTS).reject(&:markdown?).map do |page|
+    lang = page.all("html").map { |tag| tag.attributes["lang"] }
+    "#{page.path}: lang is #{lang.join(", ")}, expected #{page.language}" unless lang == [page.language]
+  end
+end
+
+check("Canonical links point at the page itself") do
+  CONTENT.reject(&:markdown?).map do |page|
+    next if page.canonical.nil? && page.document
+    "#{page.path}: canonical is #{page.canonical.inspect}, expected #{SITE + page.address}" unless page.canonical == SITE + page.address
+  end
+end
+
+check("Pages that load language.js name their own address and language, and offer the other language") do
+  CONTENT.flat_map do |page|
+    script = page.all("script").find { |tag| tag.attributes["src"].to_s.start_with?("/assets/language.js") }
+    switches = page.all("a", "data-set-language").map { |tag| [tag.attributes["data-set-language"], tag.attributes["href"]] }
+    next (switches.empty? ? [] : ["#{page.path}: data-set-language without language.js"]) unless script
+    current, other = page.language == "en" ? %w[en zh] : %w[zh en]
+    plain = page.subject.delete_prefix("/").delete_suffix("/")
+    destination = other == "zh" ? "/zh#{page.subject}" : page.subject
+    problems = []
+    problems << "data-page is #{script.attributes["data-page"].inspect}, expected #{plain.inspect}" unless script.attributes["data-page"] == plain
+    problems << "data-current-language is #{script.attributes["data-current-language"].inspect}, expected #{current.inspect}" unless script.attributes["data-current-language"] == current
+    problems << "language switch is #{switches.inspect}, expected #{[[other, destination]].inspect}" unless switches.uniq == [[other, destination]]
+    problems.map { |problem| "#{page.path}: #{problem}" }
+  end
+end
+
+check("Links stay in the page's language, except marked language switches, and carry no ?lang=") do
+  PAGES.flat_map do |page|
+    page.links.map do |tag, target|
+      next "#{page.path}: #{target} carries ?lang=" if internal_address(page.address, target) && target.match?(/[?&]lang=/)
+      next if page.redirect? || (tag && (tag.name != "a" || tag.attributes.key?("lang")))
+      linked = BY_ADDRESS[internal_address(page.address, target)]
+      next if linked.nil? || linked.redirect? || linked.language == page.language
+      # A document in a third language may link to the English or Chinese page.
+      same = (VERSIONS[linked.subject] || []).find { |version| version.language == page.language }
+      "#{page.path}: #{target} is #{linked.language}, use #{same.address}" if same
+    end
+  end
+end
+
+check("Old addresses only redirect, straight to an existing page") do
+  REDIRECTS.flat_map do |page|
+    target = internal_address(page.address, page.refresh_target)
+    destination = BY_ADDRESS[target]
+    problems = []
+    problems << "redirects to #{page.refresh_target}, which is not a content page" if destination.nil? || destination.redirect?
+    problems << "canonical is #{page.canonical.inspect}, expected #{SITE}#{target}" unless page.canonical == "#{SITE}#{target}"
+    problems << "a redirect needs no hreflang" unless page.alternates.empty?
+    problems << "missing noindex" unless page.all("meta").any? { |meta| meta.attributes["name"] == "robots" && meta.attributes["content"].to_s.include?("noindex") }
+    problems.map { |problem| "#{page.path}: #{problem}" }
+  end
+end
+
+check("Internal links and assets exist") do
+  from_pages = PAGES.flat_map do |page|
+    page.links.map do |_, target|
+      address = internal_address(page.address, target)
+      next if address.nil?
+      # GitHub Pages also serves /name for /name.html, but links use the full address.
+      next "#{page.path}: #{target} does not exist" unless PUBLIC_ADDRESSES.include?(address)
+      fragment = target[/#(.+)\z/, 1]
+      linked = BY_ADDRESS[address]
+      next if fragment.nil? || linked.nil? || linked.markdown?
+      "#{page.path}: #{target} points at a missing id" unless linked.ids.include?(CGI.unescape(fragment))
+    end
+  end
+  from_styles = FILES.select { |path| path.end_with?(".css") }.flat_map do |path|
+    File.read(File.join(ROOT, path)).scan(/url\(\s*["']?([^"')]+)/).flatten.map do |target|
+      address = internal_address("/#{path}", target)
+      "#{path}: #{target} does not exist" if address && !PUBLIC_ADDRESSES.include?(address)
+    end
+  end
+  from_pages + from_styles
+end
+
+check("Files for tools and contributors are not published") do
+  config = File.join(ROOT, "_config.yml")
+  excluded = File.exist?(config) ? Array((YAML.safe_load(File.read(config)) || {})["exclude"]) : []
+  (NOT_PUBLISHED - excluded).map { |path| "_config.yml does not exclude #{path}" }
+end
+
+puts "\n#{CONTENT.size} pages, #{REDIRECTS.size} redirects."
+if $failures.empty?
+  puts "All site rules hold."
+else
+  puts "#{$failures.size} rule(s) failed."
+  exit 1
+end

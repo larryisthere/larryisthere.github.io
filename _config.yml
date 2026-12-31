@@ -1,0 +1,8 @@
+# Files for people and tools working on the site, not pages.
+# GitHub Pages would otherwise publish them on zhxl.me.
+# CNAME is excluded by default; setting this list replaces that default.
+exclude:
+  - AGENTS.md
+  - CLAUDE.md
+  - CNAME
+  - script
