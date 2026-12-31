@@ -119,16 +119,17 @@ class Page
   end
 end
 
+# Matched the way Jekyll does: as a glob or as the start of the path.
 def excluded_paths
   config = File.join(ROOT, "_config.yml")
-  File.exist?(config) ? Array((YAML.safe_load(File.read(config)) || {})["exclude"]).map { |path| path.chomp("/") } : []
+  File.exist?(config) ? Array((YAML.safe_load(File.read(config)) || {})["exclude"]) : []
 end
 
 EXCLUDED = excluded_paths.freeze
 
 def published_files
   Dir.chdir(ROOT) { Dir.glob("**/*").select { |path| File.file?(path) } }
-     .reject { |path| path.start_with?("_") || EXCLUDED.any? { |excluded| path == excluded || path.start_with?("#{excluded}/") } }.sort
+     .reject { |path| path.start_with?("_") || EXCLUDED.any? { |excluded| File.fnmatch?(excluded, path) || path.start_with?(excluded) } }.sort
 end
 
 FILES = published_files.freeze
@@ -227,7 +228,7 @@ check("Links stay in the page's language, except marked language switches, and c
       next if page.redirect? || (tag && (tag.name != "a" || tag.attributes.key?("lang")))
       linked = BY_ADDRESS[internal_address(page.address, target)]
       next if linked.nil? || linked.redirect? || linked.language == page.language
-      # Markdown links cannot carry lang, so a document may link to its own other versions.
+      # Plain Markdown links have no lang attribute, so links between a document's own versions are allowed.
       next if page.markdown? && linked.subject == page.subject
       # A document in a third language may link to the English or Chinese page.
       same = (VERSIONS[linked.subject] || []).find { |version| version.language == page.language }
@@ -272,7 +273,7 @@ check("Internal links and assets exist") do
 end
 
 check("Files for tools and contributors are not published") do
-  (NOT_PUBLISHED - EXCLUDED).map { |path| "_config.yml does not exclude #{path}" }
+  (NOT_PUBLISHED - EXCLUDED.map { |path| path.chomp("/") }).map { |path| "_config.yml does not exclude #{path}" }
 end
 
 puts "\n#{CONTENT.size} pages, #{REDIRECTS.size} redirects."
