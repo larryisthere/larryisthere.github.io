@@ -19,9 +19,6 @@ LANGUAGES = { "en" => "en", "zh" => "zh-CN", "zh-tw" => "zh-TW", "ja" => "ja", "
 # Pages without a Chinese version. The user decides what goes here.
 ENGLISH_ONLY = ["/support/", "/tagivy/compare/"].freeze
 
-# Pages that switch language with a plain link and do not load language.js.
-WITHOUT_LANGUAGE_SCRIPT = ["/tagivy/support/"].freeze
-
 # Files in the repository that must not become pages; _config.yml has to exclude them.
 NOT_PUBLISHED = ["AGENTS.md", "CLAUDE.md", "CNAME", "script"].freeze
 
@@ -204,7 +201,7 @@ end
 
 check("Pages in both languages load language.js with their own address and language, and offer the other language") do
   CONTENT.flat_map do |page|
-    bilingual = page.document.nil? && VERSIONS.fetch(page.subject).size > 1 && !WITHOUT_LANGUAGE_SCRIPT.include?(page.subject)
+    bilingual = page.document.nil? && VERSIONS.fetch(page.subject).size > 1
     script = page.all("script").find { |tag| tag.attributes["src"].to_s.start_with?("/assets/language.js") }
     switches = page.all("a", "data-set-language").map { |tag| [tag.attributes["data-set-language"], tag.attributes["href"]] }
     if script.nil?
