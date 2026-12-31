@@ -1,15 +1,18 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
-# Site rules locked as executable checks: language versions and internal links.
+# Site rules locked as executable checks: language versions, internal links, share cards and sitemap.
 # Run: ruby script/check_invariants.rb [site directory]
+# After adding or removing a page: ruby script/check_invariants.rb --write-sitemap
 
 require "cgi"
+require "digest"
 require "yaml"
 
 Encoding.default_external = Encoding::UTF_8
 Encoding.default_internal = Encoding::UTF_8
 
+WRITE_SITEMAP = !ARGV.delete("--write-sitemap").nil?
 ROOT = File.expand_path(ARGV[0] || File.join(__dir__, ".."))
 SITE = "https://zhxl.me"
 
@@ -82,6 +85,16 @@ class Page
 
   def redirect?
     !refresh_target.nil?
+  end
+
+  # Values of a <meta property="..."> or <meta name="..."> tag.
+  def meta(key)
+    all("meta").select { |tag| [tag.attributes["property"], tag.attributes["name"]].include?(key) }.map { |tag| tag.attributes["content"] }
+  end
+
+  # Text the page shows inside the first element that matches.
+  def text(pattern)
+    CGI.unescapeHTML(source[pattern, 1].to_s.gsub(/<[^>]*>/, "")).strip
   end
 
   # App documents carry their language in the file name: assetly-privacy-en.html.
@@ -267,6 +280,77 @@ check("Internal links and assets exist") do
     end
   end
   from_pages + from_styles
+end
+
+# [width, height, comment] of a JPEG file. script/make_share_pictures.rb puts the drawn text in the comment.
+def jpeg(path)
+  data = File.binread(path)
+  size = comment = nil
+  position = 2
+  while data[position]&.ord == 0xFF && (marker = data[position + 1]&.ord) && marker != 0xDA
+    length = data[position + 2, 2].unpack1("n")
+    body = data[position + 4, length - 2]
+    size = body.unpack("xnn").reverse if (0xC0..0xCF).cover?(marker) && ![0xC4, 0xC8, 0xCC].include?(marker)
+    comment = body.dup.force_encoding(Encoding::UTF_8) if marker == 0xFE
+    position += 2 + length
+  end
+  [*(size || [nil, nil]), comment]
+end
+
+# An app's own page is /NAME/ with the app's accent colour.
+PRODUCTS = VERSIONS.select { |subject, versions| subject.match?(%r{\A/[^/]+/\z}) && versions.any? { |page| page.all("body", "data-accent").any? } }.freeze
+
+check("Product pages have a share card that matches the page and its picture") do
+  PRODUCTS.flat_map do |subject, versions|
+    versions.flat_map do |page|
+      chinese = page.language == "zh-CN"
+      name = page.text(%r{class="product-identity">.*?<span>(.*?)</span>}m)
+      headline = page.text(%r{<h1\b[^>]*>(.*?)</h1>}m)
+      picture = "assets/share/#{subject.delete("/")}-#{chinese ? "zh" : "en"}.jpg"
+      file = File.join(ROOT, picture)
+      next "#{page.path}: #{picture} does not exist, run script/make_share_pictures.rb" unless File.file?(file)
+      width, height, drawn = jpeg(file)
+      alt = "#{name}#{chinese ? "：" : ": "}#{headline}"
+      expected = {
+        "og:type" => "website",
+        "og:site_name" => chinese ? "飘荡与安宁" : "Adrift, at Peace",
+        "og:locale" => chinese ? "zh_CN" : "en_US",
+        "og:locale:alternate" => chinese ? "en_US" : "zh_CN",
+        "og:url" => page.canonical,
+        "og:description" => page.meta("description").first,
+        # The end of the address changes with the picture, because previews are kept by address.
+        "og:image" => "#{SITE}/#{picture}?v=#{Digest::SHA256.file(file).hexdigest[0, 8]}",
+        "og:image:type" => "image/jpeg",
+        "og:image:width" => width.to_s,
+        "og:image:height" => height.to_s,
+        "og:image:alt" => alt,
+        "twitter:card" => "summary_large_image"
+      }
+      problems = expected.reject { |key, value| page.meta(key) == [value] }.map { |key, value| "#{key} is #{page.meta(key).inspect}, expected #{value.inspect}" }
+      titles = page.meta("og:title")
+      problems << "og:title is #{titles.inspect}, expected one that starts with #{name}" unless titles.size == 1 && titles.first.start_with?(name)
+      problems << "#{picture} is #{width}x#{height}, expected 1200x630" unless [width, height] == [1200, 630]
+      problems << "#{picture} was drawn with #{drawn.inspect}, run script/make_share_pictures.rb" unless drawn == alt
+      problems.map { |problem| "#{page.path}: #{problem}" }
+    end
+  end
+end
+
+# Every page for search engines; old addresses and the not-found page stay out.
+SITEMAP = <<~XML
+  <?xml version="1.0" encoding="UTF-8"?>
+  <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  #{CONTENT.map { |page| "  <url><loc>#{SITE}#{page.address}</loc></url>" }.sort.join("\n")}
+  </urlset>
+XML
+File.write(File.join(ROOT, "sitemap.xml"), SITEMAP) if WRITE_SITEMAP
+
+check("sitemap.xml lists every page, and robots.txt points at it") do
+  read = ->(name) { File.file?(File.join(ROOT, name)) ? File.read(File.join(ROOT, name)) : "" }
+  problems = []
+  problems << "sitemap.xml is out of date, run script/check_invariants.rb --write-sitemap" unless read.call("sitemap.xml") == SITEMAP
+  problems << "robots.txt has no line Sitemap: #{SITE}/sitemap.xml" unless read.call("robots.txt").lines(chomp: true).include?("Sitemap: #{SITE}/sitemap.xml")
+  problems
 end
 
 check("Files for tools and contributors are not published") do
