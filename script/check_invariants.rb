@@ -19,8 +19,14 @@ LANGUAGES = { "en" => "en", "zh" => "zh-CN", "zh-tw" => "zh-TW", "ja" => "ja", "
 # Pages without a Chinese version. The user decides what goes here.
 ENGLISH_ONLY = ["/support/", "/tagivy/compare/"].freeze
 
-# Files in the repository that must not become pages; _config.yml excludes them.
+# Pages that switch language with a plain link and do not load language.js.
+WITHOUT_LANGUAGE_SCRIPT = ["/tagivy/support/"].freeze
+
+# Files in the repository that must not become pages; _config.yml has to exclude them.
 NOT_PUBLISHED = ["AGENTS.md", "CLAUDE.md", "CNAME", "script"].freeze
+
+# Notes shipped with third-party files, not pages of this site.
+THIRD_PARTY = ["assets/remixicon/README.md"].freeze
 
 $failures = []
 
@@ -69,7 +75,7 @@ class Page
 
   # [[language tag, address], ...] as written, so duplicates stay visible.
   def alternates
-    all("link", "hreflang").map { |link| [link.attributes["hreflang"], link.attributes["href"]] }
+    all("link", "hreflang").select { |link| link.attributes["rel"].to_s.casecmp?("alternate") }.map { |link| [link.attributes["hreflang"], link.attributes["href"]] }
   end
 
   def refresh_target
@@ -113,13 +119,20 @@ class Page
   end
 end
 
+def excluded_paths
+  config = File.join(ROOT, "_config.yml")
+  File.exist?(config) ? Array((YAML.safe_load(File.read(config)) || {})["exclude"]).map { |path| path.chomp("/") } : []
+end
+
+EXCLUDED = excluded_paths.freeze
+
 def published_files
   Dir.chdir(ROOT) { Dir.glob("**/*").select { |path| File.file?(path) } }
-     .reject { |path| path.start_with?("_") || NOT_PUBLISHED.include?(path.split("/").first) }.sort
+     .reject { |path| path.start_with?("_") || EXCLUDED.any? { |excluded| path == excluded || path.start_with?("#{excluded}/") } }.sort
 end
 
 FILES = published_files.freeze
-PAGES = FILES.select { |path| path.end_with?(".html") || path.match?(/\A[^\/]+\.md\z/) }.map { |path| Page.new(path) }.freeze
+PAGES = FILES.select { |path| path.end_with?(".html", ".md") && !THIRD_PARTY.include?(path) }.map { |path| Page.new(path) }.freeze
 REDIRECTS, OTHERS = PAGES.partition(&:redirect?)
 CONTENT = OTHERS.reject { |page| page.path == "404.html" }.freeze
 BY_ADDRESS = PAGES.map { |page| [page.address, page] }.to_h.freeze
@@ -170,7 +183,7 @@ check("The document layout writes hreflang for the same languages this script kn
   problems << "layout writes no hreflang per language" unless layout.include?('hreflang="{{ code }}"')
   problems << "layout writes no x-default" unless layout.include?('hreflang="x-default"')
   problems + CONTENT.select { |page| page.markdown? && page.document.nil? }.map do |page|
-    "#{page.path}: published without a language in its name; rename it or exclude it in _config.yml"
+    "#{page.path}: would be published; name it NAME-LANGUAGE.md in the top directory or exclude it in _config.yml"
   end
 end
 
@@ -188,11 +201,14 @@ check("Canonical links point at the page itself") do
   end
 end
 
-check("Pages that load language.js name their own address and language, and offer the other language") do
+check("Pages in both languages load language.js with their own address and language, and offer the other language") do
   CONTENT.flat_map do |page|
+    bilingual = page.document.nil? && VERSIONS.fetch(page.subject).size > 1 && !WITHOUT_LANGUAGE_SCRIPT.include?(page.subject)
     script = page.all("script").find { |tag| tag.attributes["src"].to_s.start_with?("/assets/language.js") }
     switches = page.all("a", "data-set-language").map { |tag| [tag.attributes["data-set-language"], tag.attributes["href"]] }
-    next (switches.empty? ? [] : ["#{page.path}: data-set-language without language.js"]) unless script
+    if script.nil?
+      next bilingual ? ["#{page.path}: does not load language.js"] : switches.map { "#{page.path}: data-set-language without language.js" }
+    end
     current, other = page.language == "en" ? %w[en zh] : %w[zh en]
     plain = page.subject.delete_prefix("/").delete_suffix("/")
     destination = other == "zh" ? "/zh#{page.subject}" : page.subject
@@ -211,6 +227,8 @@ check("Links stay in the page's language, except marked language switches, and c
       next if page.redirect? || (tag && (tag.name != "a" || tag.attributes.key?("lang")))
       linked = BY_ADDRESS[internal_address(page.address, target)]
       next if linked.nil? || linked.redirect? || linked.language == page.language
+      # Markdown links cannot carry lang, so a document may link to its own other versions.
+      next if page.markdown? && linked.subject == page.subject
       # A document in a third language may link to the English or Chinese page.
       same = (VERSIONS[linked.subject] || []).find { |version| version.language == page.language }
       "#{page.path}: #{target} is #{linked.language}, use #{same.address}" if same
@@ -240,7 +258,7 @@ check("Internal links and assets exist") do
       next "#{page.path}: #{target} does not exist" unless PUBLIC_ADDRESSES.include?(address)
       fragment = target[/#(.+)\z/, 1]
       linked = BY_ADDRESS[address]
-      next if fragment.nil? || linked.nil? || linked.markdown?
+      next if fragment.nil? || fragment == "top" || linked.nil? || linked.markdown?
       "#{page.path}: #{target} points at a missing id" unless linked.ids.include?(CGI.unescape(fragment))
     end
   end
@@ -254,9 +272,7 @@ check("Internal links and assets exist") do
 end
 
 check("Files for tools and contributors are not published") do
-  config = File.join(ROOT, "_config.yml")
-  excluded = File.exist?(config) ? Array((YAML.safe_load(File.read(config)) || {})["exclude"]) : []
-  (NOT_PUBLISHED - excluded).map { |path| "_config.yml does not exclude #{path}" }
+  (NOT_PUBLISHED - EXCLUDED).map { |path| "_config.yml does not exclude #{path}" }
 end
 
 puts "\n#{CONTENT.size} pages, #{REDIRECTS.size} redirects."

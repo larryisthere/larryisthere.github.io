@@ -8,8 +8,8 @@ zhxl.me 的源码，GitHub Pages 用默认的 Jekyll 设置构建。合并到 ma
 - 新页面同时做英文和中文两版，并用 hreflang 互相标注，`x-default` 指向英文。
 - 只有英文版的页面列在 `script/check_invariants.rb` 的 `ENGLISH_ONLY`，加入前先由用户确认。
 - 根目录的 `名称-语言.html` 和 `名称-语言.md` 是应用文档，语言写在文件名里。`.md` 文档的 hreflang 由 `_layouts/default.html` 按现有文件生成；增加新语言时，布局和脚本里的语言表要一起改。
-- 英文站名是 Adrift, at Peace，中文站名是飘荡与安宁。英文页面不放小红书等只面向中国用户的信息。
-- 语言切换链接用 `data-set-language`，地址里不带 `?lang=`。跳转逻辑在 `assets/language.js`。
+- 英文站名是 Adrift, at Peace，中文站名是飘荡与安宁。英文页面不放小红书等只面向中国用户的信息。`dawnary-membership-en.md` 和 `dawnary-share-en.md` 目前因分享活动提到小红书，要改先问用户。
+- 语言切换链接用 `data-set-language`，地址里不带 `?lang=`。跳转逻辑在 `assets/language.js`，有两种语言的页面都要加载它。应用文档不加载，切换链接只标 `lang`。
 - `/en/`、`/dawnary/en/`、`/filefacet/` 等旧地址只负责跳转，不放内容。
 
 ## 验证
