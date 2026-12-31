@@ -12,6 +12,14 @@ zhxl.me 的源码，GitHub Pages 用默认的 Jekyll 设置构建。合并到 ma
 - 语言切换链接用 `data-set-language`，地址里不带 `?lang=`。跳转逻辑在 `assets/language.js`，有两种语言的页面都要加载它。应用文档不加载，切换链接只标 `lang`。
 - `/en/`、`/dawnary/en/`、`/filefacet/` 等旧地址只负责跳转，不放内容。
 
+## 分享卡片和网站地图
+
+- 应用主页（`/名称/`）带分享用的 `og:`、`twitter:` 标签和一张 1200×630 的图。图上的标题就是页面大标题。
+- 改了应用名称、大标题、图标或截图后，运行 `ruby script/make_share_pictures.rb` 重画 `assets/share/` 里的图，它会同时更新页面里的图片地址。需要装的工具和字体写在脚本开头。
+- 截图换了文件名时，先改脚本里 `PICTURES` 的 `screenshot`；换了长宽比时，先改 `STYLES` 的 `size` 和 `shot`。
+- 改名称或大标题时，先改页面的 `og:image:alt` 和脚本里 `PICTURES` 的 `lines`（换行位置）。图上的小字（平台、是否免费）写在 `small`，检查脚本不核对它。
+- 增删页面后运行 `ruby script/check_invariants.rb --write-sitemap`，更新 `sitemap.xml`。
+
 ## 验证
 
 ```bash
