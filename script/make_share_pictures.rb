@@ -35,7 +35,7 @@ STYLES = {
   # The old home screenshots say "Unavailable" for this year's change, so the shot ends above that line.
   "assetly" => { background: "#f2f0ff", accent: "#5b58e8", size: [828, 1799], shot: [0, 0, 828, 694], place: [650, 212, 500], radius: 54, frame: true },
   # The phone is already drawn on this background.
-  "dawnary" => { background: "#f4f0e7", accent: "#8f541e", size: [736, 1600], shot: [0, 430, 736, 760], place: [620, 56, 580], radius: 0 }
+  "dawnary" => { background: "#f4f0e7", accent: "#8f541e", size: [736, 1600], shot: [0, 400, 736, 790], place: [620, 32, 580], radius: 0 }
 }.freeze
 
 PICTURES = {
@@ -59,8 +59,12 @@ rescue Errno::ENOENT
 end
 
 def page_path(name)
-  product, language = name.split("-")
+  product, _, language = name.rpartition("-")
   language == "en" ? "#{product}/index.html" : "#{language}/#{product}/index.html"
+end
+
+def icon(name)
+  "#{name.rpartition("-").first}-icon.png"
 end
 
 def embed(path)
@@ -103,7 +107,7 @@ def svg(name, title, picture, style)
       <g clip-path="url(#shot)"><g clip-path="url(#crop)">
         <image href="#{embed(picture[:screenshot])}" x="#{x - shot_x * scale}" y="#{y - shot_y * scale}" width="#{style[:size][0] * scale}" height="#{style[:size][1] * scale}"/>
       </g></g>
-      <image href="#{embed("#{name.split("-").first}-icon.png")}" x="#{LEFT}" y="#{top}" width="64" height="64" clip-path="url(#icon)"/>
+      <image href="#{embed(icon(name))}" x="#{LEFT}" y="#{top}" width="64" height="64" clip-path="url(#icon)"/>
       <text x="#{LEFT + 82}" y="#{top + 43}" font-size="32" font-weight="600" fill="#1b1b18">#{CGI.escapeHTML(title)}</text>
       #{headline.join("\n  ")}
       <text x="#{LEFT}" y="#{small}" font-size="26" font-weight="500" fill="#{style[:accent]}">#{CGI.escapeHTML(picture[:small])}</text>
@@ -130,13 +134,16 @@ names.each do |name|
   file = File.join(ROOT, "assets/share/#{name}.jpg")
   Dir.mktmpdir do |directory|
     png = File.join(directory, "picture.png")
-    File.binwrite(png, run("rsvg-convert", "--unlimited", input: svg(name, title, picture, STYLES.fetch(name.split("-").first))))
-    # The comment lets script/check_invariants.rb see which text a picture was drawn with.
-    run("convert", png, "-strip", "-set", "comment", alt, "-sampling-factor", "4:4:4", "-quality", "88", file)
+    File.binwrite(png, run("rsvg-convert", "--unlimited", input: svg(name, title, picture, STYLES.fetch(name.rpartition("-").first))))
+    # The comment lets script/check_invariants.rb see which text and files a picture was drawn with.
+    drawn = [alt, *[picture[:screenshot], icon(name)].map { |asset| "#{asset} #{Digest::SHA256.file(File.join(ROOT, "assets", asset)).hexdigest[0, 8]}" }]
+    run("convert", png, "-strip", "-set", "comment", drawn.join("\n").gsub("%", "%%"), "-sampling-factor", "4:4:4", "-quality", "88", file)
   end
 
   # Sites that show previews keep a picture by its address, so a changed picture needs a new one.
   version = Digest::SHA256.file(file).hexdigest[0, 8]
-  File.write(page, source.sub(%r{(/assets/share/#{name}\.jpg\?v=)\h*}) { "#{Regexp.last_match(1)}#{version}" })
+  address = %r{(/assets/share/#{name}\.jpg\?v=)\h*}
+  abort "#{page_path(name)}: no og:image with /assets/share/#{name}.jpg?v=" unless source.match?(address)
+  File.write(page, source.sub(address) { "#{Regexp.last_match(1)}#{version}" })
   puts "assets/share/#{name}.jpg (#{File.size(file) / 1024} KB)"
 end

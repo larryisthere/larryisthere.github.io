@@ -282,7 +282,7 @@ check("Internal links and assets exist") do
   from_pages + from_styles
 end
 
-# [width, height, comment] of a JPEG file. script/make_share_pictures.rb puts the drawn text in the comment.
+# [width, height, comment] of a JPEG file. script/make_share_pictures.rb puts the text and files it used in the comment.
 def jpeg(path)
   data = File.binread(path)
   size = comment = nil
@@ -297,8 +297,8 @@ def jpeg(path)
   [*(size || [nil, nil]), comment]
 end
 
-# An app's own page is /NAME/ with the app's accent colour.
-PRODUCTS = VERSIONS.select { |subject, versions| subject.match?(%r{\A/[^/]+/\z}) && versions.any? { |page| page.all("body", "data-accent").any? } }.freeze
+# An app's own page is /NAME/ and opens with the app's icon and name.
+PRODUCTS = VERSIONS.select { |subject, versions| subject.match?(%r{\A/[^/]+/\z}) && versions.any? { |page| page.source.include?('class="product-identity"') } }.freeze
 
 check("Product pages have a share card that matches the page and its picture") do
   PRODUCTS.flat_map do |subject, versions|
@@ -309,7 +309,8 @@ check("Product pages have a share card that matches the page and its picture") d
       picture = "assets/share/#{subject.delete("/")}-#{chinese ? "zh" : "en"}.jpg"
       file = File.join(ROOT, picture)
       next "#{page.path}: #{picture} does not exist, run script/make_share_pictures.rb" unless File.file?(file)
-      width, height, drawn = jpeg(file)
+      width, height, comment = jpeg(file)
+      drawn, *used = comment.to_s.split("\n")
       alt = "#{name}#{chinese ? "：" : ": "}#{headline}"
       expected = {
         "og:type" => "website",
@@ -331,6 +332,9 @@ check("Product pages have a share card that matches the page and its picture") d
       problems << "og:title is #{titles.inspect}, expected one that starts with #{name}" unless titles.size == 1 && titles.first.start_with?(name)
       problems << "#{picture} is #{width}x#{height}, expected 1200x630" unless [width, height] == [1200, 630]
       problems << "#{picture} was drawn with #{drawn.inspect}, run script/make_share_pictures.rb" unless drawn == alt
+      problems += used.map(&:split).reject { |asset, hash| File.file?(File.join(ROOT, "assets", asset)) && Digest::SHA256.file(File.join(ROOT, "assets", asset)).hexdigest.start_with?(hash) }
+                      .map { |asset, _| "#{picture} shows an older assets/#{asset}, run script/make_share_pictures.rb" }
+      problems << "#{picture} does not say which files it was drawn with, run script/make_share_pictures.rb" if used.empty?
       problems.map { |problem| "#{page.path}: #{problem}" }
     end
   end
