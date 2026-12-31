@@ -28,6 +28,14 @@ NOT_PUBLISHED = ["AGENTS.md", "CLAUDE.md", "CNAME", "script"].freeze
 # Notes shipped with third-party files, not pages of this site.
 THIRD_PARTY = ["assets/remixicon/README.md"].freeze
 
+# Files that prove to search engines who owns the site => exact content. Not pages; removing one ends the proof.
+OWNERSHIP_FILES = {
+  # Google Search Console
+  "googlea51f87476eaa0e7b.html" => "google-site-verification: googlea51f87476eaa0e7b.html",
+  # IndexNow, used by Bing
+  "b16f8a129b3971ee352da9cc959a7363.txt" => "b16f8a129b3971ee352da9cc959a7363"
+}.freeze
+
 $failures = []
 
 def check(fact)
@@ -143,7 +151,7 @@ def published_files
 end
 
 FILES = published_files.freeze
-PAGES = FILES.select { |path| path.end_with?(".html", ".md") && !THIRD_PARTY.include?(path) }.map { |path| Page.new(path) }.freeze
+PAGES = FILES.select { |path| path.end_with?(".html", ".md") && !THIRD_PARTY.include?(path) && !OWNERSHIP_FILES.key?(path) }.map { |path| Page.new(path) }.freeze
 REDIRECTS, OTHERS = PAGES.partition(&:redirect?)
 CONTENT = OTHERS.reject { |page| page.path == "404.html" }.freeze
 BY_ADDRESS = PAGES.map { |page| [page.address, page] }.to_h.freeze
@@ -357,6 +365,13 @@ check("sitemap.xml lists every page, and robots.txt points at it") do
   problems << "sitemap.xml is out of date, run script/check_invariants.rb --write-sitemap" unless read.call("sitemap.xml") == SITEMAP
   problems << "robots.txt has no line Sitemap: #{SITE}/sitemap.xml" unless read.call("robots.txt").lines(chomp: true).include?("Sitemap: #{SITE}/sitemap.xml")
   problems
+end
+
+check("Search engine ownership files are published unchanged") do
+  OWNERSHIP_FILES.map do |path, content|
+    next "#{path} does not exist or is excluded in _config.yml" unless FILES.include?(path)
+    "#{path} does not contain exactly #{content.inspect}" unless File.read(File.join(ROOT, path)).strip == content
+  end
 end
 
 check("Files for tools and contributors are not published") do
