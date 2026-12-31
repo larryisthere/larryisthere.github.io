@@ -131,10 +131,19 @@ names.each do |name|
   lines = picture[:lines].join(name.end_with?("-zh") ? "" : " ")
   abort "#{page_path(name)}: og:image:alt says #{headline.inspect}, the lines in this script say #{lines.inspect}" unless headline == lines
 
+  style = STYLES.fetch(name.rpartition("-").first)
+  screenshot = File.join(ROOT, "assets", picture[:screenshot])
+  abort "assets/#{picture[:screenshot]} does not exist, change it in PICTURES" unless File.file?(screenshot)
+  width, height = run("identify", "-format", "%w %h", screenshot).split.map(&:to_f)
+  expected = style[:size]
+  unless (width / height - expected[0].to_f / expected[1]).abs < 0.005
+    abort "assets/#{picture[:screenshot]} is #{width.to_i}x#{height.to_i}, another shape than #{expected.join("x")}: change size and shot in STYLES"
+  end
+
   file = File.join(ROOT, "assets/share/#{name}.jpg")
   Dir.mktmpdir do |directory|
     png = File.join(directory, "picture.png")
-    File.binwrite(png, run("rsvg-convert", "--unlimited", input: svg(name, title, picture, STYLES.fetch(name.rpartition("-").first))))
+    File.binwrite(png, run("rsvg-convert", "--unlimited", input: svg(name, title, picture, style)))
     # The comment lets script/check_invariants.rb see which text and files a picture was drawn with.
     drawn = [alt, *[picture[:screenshot], icon(name)].map { |asset| "#{asset} #{Digest::SHA256.file(File.join(ROOT, "assets", asset)).hexdigest[0, 8]}" }]
     run("convert", png, "-strip", "-set", "comment", drawn.join("\n").gsub("%", "%%"), "-sampling-factor", "4:4:4", "-quality", "88", file)

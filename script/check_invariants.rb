@@ -334,6 +334,8 @@ check("Product pages have a share card that matches the page and its picture") d
       problems << "#{picture} was drawn with #{drawn.inspect}, run script/make_share_pictures.rb" unless drawn == alt
       problems += used.map(&:split).reject { |asset, hash| File.file?(File.join(ROOT, "assets", asset)) && Digest::SHA256.file(File.join(ROOT, "assets", asset)).hexdigest.start_with?(hash) }
                       .map { |asset, _| "#{picture} shows an older assets/#{asset}, run script/make_share_pictures.rb" }
+      problems += used.map { |line| line.split.first }.reject { |asset| page.links.any? { |_, target| target == "/assets/#{asset}" } }
+                      .map { |asset| "#{picture} shows assets/#{asset}, which the page does not use, change it in script/make_share_pictures.rb" }
       problems << "#{picture} does not say which files it was drawn with, run script/make_share_pictures.rb" if used.empty?
       problems.map { |problem| "#{page.path}: #{problem}" }
     end
