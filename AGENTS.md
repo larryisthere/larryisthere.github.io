@@ -22,7 +22,7 @@ zhxl.me 的源码，GitHub Pages 用默认的 Jekyll 设置构建。合并到 ma
 
 ## 搜索引擎
 
-- 根目录的 `googlea51f87476eaa0e7b.html` 向 Google Search Console 证明网站归用户所有，`b16f8a129b3971ee352da9cc959a7363.txt` 是向 Bing 提交网址用的 IndexNow 密钥。两个文件都要一直保留，内容不能改；它们本来就是公开的，不是秘密。
+- 根目录的 `googlea51f87476eaa0e7b.html` 向 Google Search Console 证明网站归用户所有，`b16f8a129b3971ee352da9cc959a7363.txt` 是向 Bing 提交网址用的 IndexNow 密钥。两个文件都要一直保留，内容不能改。仓库是公开的，所以密钥别人也看得到；它只能用来提交本站的网址，可以接受。
 
 ## 验证
 
